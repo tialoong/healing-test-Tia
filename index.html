@@ -1,0 +1,892 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>灵魂觉醒阶段测试</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@300;400;500&family=Noto+Sans+SC:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --ink: #1c1a17;
+  --ink2: #3e3a33;
+  --ink3: #7a7268;
+  --ink4: #b5aea4;
+  --parch: #f6f1ea;
+  --parch2: #ece5da;
+  --parch3: #ddd4c5;
+  --gold: #c4954a;
+  --gold2: #e0b56a;
+  --gold-bg: #fdf3e3;
+  --s1: #e8e2db; --s1t: #5a4e42;
+  --s2: #f2e0d4; --s2t: #7a3e28;
+  --s3: #f0e8d0; --s3t: #6a4a10;
+  --s4: #e4dff2; --s4t: #3e2e6a;
+  --s5: #d4ece4; --s5t: #1a4e3a;
+  --r: 16px;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+html, body { height: 100%; }
+body {
+  font-family: 'Noto Sans SC', sans-serif;
+  background: var(--parch);
+  color: var(--ink);
+  font-size: 15px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+/* ── SCREENS ── */
+.screen { display: none; min-height: 100vh; flex-direction: column; }
+.screen.active { display: flex; }
+
+/* ════════════════════════════
+   INTRO SCREEN
+════════════════════════════ */
+#s-intro {
+  background: var(--ink);
+  color: #fff;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 48px 28px 56px;
+  position: relative;
+  overflow: hidden;
+}
+#s-intro::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 70% 50% at 30% 20%, rgba(196,149,74,.18) 0%, transparent 70%),
+    radial-gradient(ellipse 60% 60% at 75% 80%, rgba(74,140,120,.12) 0%, transparent 70%);
+  pointer-events: none;
+}
+.intro-glyph {
+  font-family: 'Noto Serif SC', serif;
+  font-size: 52px;
+  font-weight: 300;
+  color: var(--gold);
+  opacity: .8;
+  margin-bottom: 20px;
+  display: block;
+  position: relative;
+  letter-spacing: .1em;
+}
+.intro-eyebrow {
+  font-size: 11px;
+  letter-spacing: .3em;
+  color: var(--gold2);
+  opacity: .7;
+  margin-bottom: 14px;
+  position: relative;
+}
+.intro-title {
+  font-family: 'Noto Serif SC', serif;
+  font-size: 26px;
+  font-weight: 400;
+  color: #fff;
+  line-height: 1.5;
+  margin-bottom: 18px;
+  position: relative;
+}
+.intro-title em { font-style: normal; color: var(--gold2); }
+.intro-desc {
+  font-size: 13px;
+  color: rgba(255,255,255,.55);
+  line-height: 1.85;
+  margin-bottom: 40px;
+  max-width: 300px;
+  margin-left: auto;
+  margin-right: auto;
+  position: relative;
+}
+.intro-pills {
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-bottom: 40px;
+  position: relative;
+}
+.pill {
+  font-size: 11px;
+  padding: 5px 13px;
+  border-radius: 20px;
+  border: 1px solid rgba(255,255,255,.15);
+  color: rgba(255,255,255,.5);
+}
+.btn-start {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--gold);
+  color: var(--ink);
+  border: none;
+  border-radius: 50px;
+  padding: 15px 36px;
+  font-size: 15px;
+  font-weight: 500;
+  font-family: 'Noto Sans SC', sans-serif;
+  cursor: pointer;
+  position: relative;
+  transition: transform .15s, background .15s;
+  -webkit-appearance: none;
+}
+.btn-start:active { transform: scale(.97); background: var(--gold2); }
+.intro-note {
+  margin-top: 18px;
+  font-size: 11px;
+  color: rgba(255,255,255,.3);
+  position: relative;
+}
+
+/* ════════════════════════════
+   QUIZ SCREEN
+════════════════════════════ */
+#s-quiz {
+  background: var(--parch);
+  padding: 0 0 100px;
+}
+.quiz-top {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: var(--parch);
+  padding: 16px 20px 12px;
+  border-bottom: 1px solid var(--parch2);
+}
+.qt-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+}
+.qt-label { font-size: 12px; color: var(--ink3); }
+.qt-num {
+  font-family: 'Noto Serif SC', serif;
+  font-size: 13px;
+  color: var(--gold);
+}
+.pbar { height: 3px; background: var(--parch2); border-radius: 3px; overflow: hidden; }
+.pbar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--gold), var(--gold2));
+  border-radius: 3px;
+  transition: width .4s cubic-bezier(.4,0,.2,1);
+}
+
+.q-body { padding: 24px 20px 0; }
+.q-stage-hint {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11px;
+  color: var(--ink4);
+  margin-bottom: 12px;
+}
+.q-dot-row {
+  display: flex;
+  gap: 5px;
+  margin-bottom: 12px;
+}
+.qdot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--parch3);
+  transition: background .2s;
+}
+.qdot.done { background: var(--gold); }
+.qdot.now { background: var(--gold2); }
+
+.q-text {
+  font-family: 'Noto Serif SC', serif;
+  font-size: 18px;
+  font-weight: 400;
+  color: var(--ink);
+  line-height: 1.7;
+  margin-bottom: 28px;
+  letter-spacing: .02em;
+}
+
+.opts { display: flex; flex-direction: column; gap: 10px; }
+.opt {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 14px 16px;
+  background: #fff;
+  border: 1.5px solid var(--parch2);
+  border-radius: 12px;
+  cursor: pointer;
+  transition: all .18s;
+  -webkit-appearance: none;
+  width: 100%;
+  text-align: left;
+}
+.opt:active { transform: scale(.985); }
+.opt.sel {
+  border-color: var(--gold);
+  background: var(--gold-bg);
+  box-shadow: 0 0 0 3px rgba(196,149,74,.12);
+}
+.opt-radio {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  border: 1.5px solid var(--parch3);
+  flex-shrink: 0;
+  margin-top: 1px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all .18s;
+}
+.opt.sel .opt-radio {
+  background: var(--gold);
+  border-color: var(--gold);
+}
+.opt-radio-inner {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #fff;
+  opacity: 0;
+  transform: scale(0);
+  transition: all .18s;
+}
+.opt.sel .opt-radio-inner { opacity: 1; transform: scale(1); }
+.opt-text {
+  font-size: 14px;
+  color: var(--ink2);
+  line-height: 1.65;
+}
+.opt.sel .opt-text { color: var(--ink); }
+
+.quiz-nav {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: var(--parch);
+  border-top: 1px solid var(--parch2);
+  padding: 14px 20px;
+  display: flex;
+  gap: 10px;
+  z-index: 20;
+}
+.nav-back {
+  flex: 0 0 52px;
+  height: 50px;
+  border: 1.5px solid var(--parch2);
+  border-radius: 12px;
+  background: transparent;
+  color: var(--ink3);
+  font-size: 18px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all .15s;
+  -webkit-appearance: none;
+}
+.nav-back:disabled { opacity: .3; }
+.nav-back:not(:disabled):active { background: var(--parch2); }
+.nav-next {
+  flex: 1;
+  height: 50px;
+  background: var(--gold);
+  color: var(--ink);
+  border: none;
+  border-radius: 12px;
+  font-size: 15px;
+  font-weight: 500;
+  font-family: 'Noto Sans SC', sans-serif;
+  cursor: pointer;
+  transition: all .15s;
+  -webkit-appearance: none;
+}
+.nav-next:disabled { opacity: .35; }
+.nav-next:not(:disabled):active { transform: scale(.98); background: var(--gold2); }
+
+/* ════════════════════════════
+   RESULT SCREEN
+════════════════════════════ */
+#s-result {
+  background: var(--parch);
+  padding-bottom: 48px;
+}
+.result-hero {
+  padding: 32px 24px 28px;
+  text-align: center;
+  border-bottom: 1px solid var(--parch2);
+  background: #fff;
+}
+.rh-stage-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 16px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-family: 'Noto Serif SC', serif;
+  letter-spacing: .08em;
+  margin-bottom: 16px;
+}
+.rh-title {
+  font-family: 'Noto Serif SC', serif;
+  font-size: 24px;
+  font-weight: 400;
+  color: var(--ink);
+  margin-bottom: 10px;
+  line-height: 1.5;
+  letter-spacing: .03em;
+}
+.rh-title em { font-style: normal; color: var(--gold); }
+.rh-witness {
+  font-family: 'Noto Serif SC', serif;
+  font-size: 13px;
+  color: var(--gold);
+  line-height: 1.85;
+  margin-bottom: 12px;
+  padding: 10px 14px;
+  border-left: 2px solid var(--gold);
+  background: var(--gold-bg);
+  border-radius: 0 8px 8px 0;
+  font-style: italic;
+}
+.rh-desc {
+  font-size: 13px;
+  color: var(--ink3);
+  line-height: 1.85;
+  text-align: left;
+}
+
+.result-body { padding: 0 20px; }
+
+.res-section { margin: 24px 0; }
+.res-sec-label {
+  font-size: 11px;
+  letter-spacing: .18em;
+  color: var(--gold);
+  font-family: 'Noto Serif SC', serif;
+  margin-bottom: 12px;
+}
+
+.signals { display: flex; flex-wrap: wrap; gap: 7px; }
+.sig-chip {
+  font-size: 12px;
+  padding: 5px 12px;
+  border-radius: 20px;
+  background: var(--parch2);
+  color: var(--ink2);
+  border: 1px solid var(--parch3);
+}
+
+.path-cards { display: flex; flex-direction: column; gap: 10px; }
+.pc {
+  background: #fff;
+  border: 1px solid var(--parch2);
+  border-radius: 14px;
+  padding: 16px;
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+}
+.pc-num {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Noto Serif SC', serif;
+  font-size: 13px;
+  flex-shrink: 0;
+}
+.pc-body {}
+.pc-name { font-size: 13px; font-weight: 500; color: var(--ink); margin-bottom: 4px; }
+.pc-detail { font-size: 12px; color: var(--ink3); line-height: 1.7; }
+
+.next-banner {
+  background: var(--parch2);
+  border-radius: 12px;
+  padding: 14px 16px;
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  border: 1px solid var(--parch3);
+}
+.nb-icon { font-size: 16px; flex-shrink: 0; margin-top: 1px; }
+.nb-label { font-size: 11px; color: var(--ink4); margin-bottom: 3px; letter-spacing: .05em; }
+.nb-text { font-size: 13px; color: var(--ink2); line-height: 1.6; }
+
+.video-cta {
+  background: var(--ink);
+  border-radius: 16px;
+  padding: 24px 20px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+  margin: 20px 0;
+}
+.video-cta::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 80% 60% at 20% 30%, rgba(196,149,74,.15) 0%, transparent 60%),
+    radial-gradient(ellipse 60% 60% at 80% 70%, rgba(74,140,120,.1) 0%, transparent 60%);
+  pointer-events: none;
+}
+.vc-eyebrow {
+  font-size: 10px;
+  letter-spacing: .25em;
+  color: var(--gold);
+  margin-bottom: 8px;
+  position: relative;
+}
+.vc-title {
+  font-family: 'Noto Serif SC', serif;
+  font-size: 17px;
+  color: #fff;
+  margin-bottom: 8px;
+  line-height: 1.55;
+  position: relative;
+}
+.vc-sub {
+  font-size: 12px;
+  color: rgba(255,255,255,.5);
+  margin-bottom: 20px;
+  line-height: 1.7;
+  position: relative;
+}
+.vc-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  background: var(--gold);
+  color: var(--ink);
+  border: none;
+  border-radius: 50px;
+  padding: 13px 28px;
+  font-size: 14px;
+  font-weight: 500;
+  font-family: 'Noto Sans SC', sans-serif;
+  cursor: pointer;
+  position: relative;
+  transition: all .15s;
+  -webkit-appearance: none;
+}
+.vc-btn:active { transform: scale(.97); background: var(--gold2); }
+
+.retry-wrap {
+  text-align: center;
+  padding: 8px 0 4px;
+}
+.btn-retry {
+  background: none;
+  border: 1px solid var(--parch3);
+  border-radius: 8px;
+  padding: 10px 24px;
+  font-size: 13px;
+  color: var(--ink3);
+  cursor: pointer;
+  font-family: 'Noto Sans SC', sans-serif;
+  -webkit-appearance: none;
+  transition: all .15s;
+}
+.btn-retry:active { background: var(--parch2); }
+
+/* ── OVERVIEW (bottom of result) ── */
+.overview-wrap { padding: 0 20px 8px; }
+.ov-title {
+  font-size: 12px;
+  color: var(--ink4);
+  letter-spacing: .15em;
+  font-family: 'Noto Serif SC', serif;
+  text-align: center;
+  margin-bottom: 14px;
+}
+.ov-list { display: flex; flex-direction: column; gap: 6px; }
+.ov-row {
+  display: grid;
+  grid-template-columns: 64px 74px 1fr;
+  border: 1px solid var(--parch2);
+  border-radius: 10px;
+  overflow: hidden;
+  transition: border-color .2s;
+}
+.ov-row.active { border-color: var(--gold); }
+.ov-tag {
+  padding: 9px 8px;
+  font-size: 11px;
+  font-family: 'Noto Serif SC', serif;
+  letter-spacing: .04em;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  line-height: 1.4;
+}
+.ov-name {
+  padding: 9px 10px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--ink);
+  display: flex;
+  align-items: center;
+  border-left: 1px solid var(--parch2);
+}
+.ov-desc {
+  padding: 9px 10px;
+  font-size: 11px;
+  color: var(--ink3);
+  line-height: 1.5;
+  display: flex;
+  align-items: center;
+  border-left: 1px solid var(--parch2);
+}
+
+/* ── TRANSITIONS ── */
+.screen { opacity: 0; transition: opacity .3s ease; }
+.screen.active { opacity: 1; }
+
+/* ── SAFE AREA ── */
+@supports (padding-bottom: env(safe-area-inset-bottom)) {
+  .quiz-nav { padding-bottom: calc(14px + env(safe-area-inset-bottom)); }
+  #s-result { padding-bottom: calc(48px + env(safe-area-inset-bottom)); }
+}
+</style>
+</head>
+<body>
+
+<!-- ═══ INTRO ═══ -->
+<div class="screen active" id="s-intro">
+  <span class="intro-glyph">觉</span>
+  <p class="intro-eyebrow">SOUL AWAKENING · 阶段诊断</p>
+  <h1 class="intro-title">你正处于<em>哪个</em><br>灵魂觉醒阶段？</h1>
+  <p class="intro-desc">10道题，3分钟。识别你当前的身心灵状态，获得专属的精进路径与视频指引。</p>
+  <div class="intro-pills">
+    <span class="pill">情绪清理</span>
+    <span class="pill">身体修炼</span>
+    <span class="pill">灵魂课题</span>
+    <span class="pill">精进路径</span>
+  </div>
+  <button class="btn-start" onclick="startQuiz()">
+    开始测试
+    <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M3 7h8M7.5 4l3 3-3 3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </button>
+
+</div>
+
+<!-- ═══ QUIZ ═══ -->
+<div class="screen" id="s-quiz">
+  <div class="quiz-top">
+    <div class="qt-row">
+      <span class="qt-label">测试进度</span>
+      <span class="qt-num" id="qt-num">1 / 10</span>
+    </div>
+    <div class="pbar"><div class="pbar-fill" id="pbar" style="width:10%"></div></div>
+  </div>
+  <div class="q-body">
+    <div class="q-dot-row" id="q-dots"></div>
+    <p class="q-text" id="q-text"></p>
+    <div class="opts" id="q-opts"></div>
+  </div>
+  <div class="quiz-nav">
+    <button class="nav-back" id="btn-back" onclick="prevQ()" disabled>
+      <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M11 4L6 9l5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+    <button class="nav-next" id="btn-next" onclick="nextQ()" disabled>下一题</button>
+  </div>
+</div>
+
+<!-- ═══ RESULT ═══ -->
+<div class="screen" id="s-result"></div>
+
+<script>
+const QS=[
+  {q:'当你遇到情绪困扰时（比如争吵、委屈、焦虑），你最自然的第一反应是？',opts:[
+    {t:'压下去，继续做事，告诉自己没事',s:1},
+    {t:'发泄或找人倾诉，但很快又被同样的情绪困住',s:2},
+    {t:'意识到情绪来了，会刻意用方法处理，比如冥想或写日记',s:3},
+    {t:'在情绪里待一会儿，然后主动清理，感觉自己在「看着它」',s:4},
+    {t:'情绪浮现即观，几乎不会被带走，回到平静很快',s:5}
+  ]},
+  {q:'你对「身体症状」（失眠、慢性痛、易疲劳）的理解是？',opts:[
+    {t:'就是身体出了问题，找医生治就好了',s:1},
+    {t:'可能和压力有关，但不知道怎么处理',s:2},
+    {t:'知道情绪和身体相连，会做些调整',s:3},
+    {t:'能感应到是哪个脏腑或哪个情绪模式在身体里体现',s:4},
+    {t:'身体是灵魂的载具，症状是灵魂在说话，会直接与之对话',s:5}
+  ]},
+  {q:'你对自己「反复出现的关系模式」的理解是？',opts:[
+    {t:'运气不好，总遇到这种人',s:1},
+    {t:'可能是原生家庭的影响，但不确定怎么改变',s:2},
+    {t:'知道是自己的吸引模式在作用，在有意识地调整',s:3},
+    {t:'能清晰看到自己的核心恐惧，知道自己在重复什么程序',s:4},
+    {t:'关系是镜子，一切指向内在记忆与课题，已接受并在清理',s:5}
+  ]},
+  {q:'你每天有多少时间用于「向内的工作」（冥想、呼吸、清理、内省）？',opts:[
+    {t:'几乎没有，不太知道这是什么',s:1},
+    {t:'偶尔尝试，但坚持不了',s:2},
+    {t:'每周几次，有些固定的练习',s:3},
+    {t:'每天都有，已持续半年以上',s:4},
+    {t:'全天候都在某种修炼中，几乎成为生命本身',s:5}
+  ]},
+  {q:'当你遇到挫败或失去时，你内心的主要感受是？',opts:[
+    {t:'愤怒或委屈，想找原因或找人算账',s:1},
+    {t:'悲伤和焦虑，担心未来，需要很长时间恢复',s:2},
+    {t:'不舒服，但知道这是成长的信号，会主动处理',s:3},
+    {t:'内心有波澜，但很快能看到背后的课题',s:4},
+    {t:'没有「失去」的感受，一切发生皆有序，内在平静',s:5}
+  ]},
+  {q:'你对「自己是谁」这个问题的理解停留在哪里？',opts:[
+    {t:'我就是我的角色——职业、身份、性格标签',s:1},
+    {t:'我是有情绪和故事的人，正在寻找更深的自己',s:2},
+    {t:'我的人格有模式，我在了解并试图超越它',s:3},
+    {t:'我是灵魂，这一世带着特定的课题和天赋',s:4},
+    {t:'我是意识本身，人格和故事都是借用的',s:5}
+  ]},
+  {q:'你与「金钱或物质丰盛」的关系目前是？',opts:[
+    {t:'很匮乏或焦虑，不知道怎么改变',s:1},
+    {t:'知道吸引力法则但用不好，总显化不了',s:2},
+    {t:'在调整内在信念，有些改善，但还不稳定',s:3},
+    {t:'理解德配位的逻辑，在积阴德、提升频率来承载丰盛',s:4},
+    {t:'物质自然流动，丰盛是内在状态的映射，不再执着',s:5}
+  ]},
+  {q:'你的睡眠质量和精力状态通常是？',opts:[
+    {t:'经常失眠或多梦，白天疲惫',s:1},
+    {t:'时好时坏，情绪影响大，有慢性亚健康问题',s:2},
+    {t:'通过调整饮食作息有所改善，基本稳定',s:3},
+    {t:'在做特定身体修炼，精力有明显提升',s:4},
+    {t:'精气神充沛，身体轻盈，不需要外部刺激维持状态',s:5}
+  ]},
+  {q:'你与「过去的创伤或遗憾」的关系是？',opts:[
+    {t:'很难提起，提起就很痛，选择不去想',s:1},
+    {t:'知道要放下，尝试过但总是反复',s:2},
+    {t:'用了一些方法，能处理大部分，不再持续困扰',s:3},
+    {t:'创伤被理解为灵魂课题，已接受并转化，感谢它出现',s:4},
+    {t:'没有「过去」的概念，每件事都是当下的一部分',s:5}
+  ]},
+  {q:'你最深的内心驱动力目前是？',opts:[
+    {t:'活得好一点，解决具体问题（金钱、关系、健康）',s:1},
+    {t:'找到自己，弄清楚为什么自己是这样的人',s:2},
+    {t:'成长和提升，成为更好版本的自己',s:3},
+    {t:'完成这一世的灵魂课题，为集体服务',s:4},
+    {t:'回归，体验合一，修到无为而无不为的状态',s:5}
+  ]}
+];
+
+const ST=[
+  {id:1,tag:'阶段一',name:'沉睡期',bg:'#e8e2db',tc:'#5a4e42',nc:'#e8e2db',nt:'#5a4e42',
+    witness:'我见证了你此刻所在的位置。你不是出了问题，你只是还没有转过身，去看见那道一直在你背后的光。',
+    desc:'你感觉生活像一场反复的困局——关系、身体、金钱，哪里都卡着。你不知道那堵墙在哪里，更不知道它其实长在你的内心。这不是你的错。这是所有觉醒的起点。',
+    sigs:['身体发出信号却不知所措','情绪来了只能压下或爆发','关系里反复遇到同一种人','感到无力，找不到改变的入口'],
+    tools:[
+      {n:'先从身体开始，不需要懂道理',d:'你的身体比你更早知道答案。它一直在发出信号，只是在等你愿意侧耳倾听。腹式呼吸，每天10分钟——不是为了修炼什么，只是为了回来。回来感受自己还在这里，还活着，还有呼吸。'},
+      {n:'四句话，随时可以开始',d:'不需要理解，不需要准备好。只要此刻心里有一点不对劲，就在内心轻轻说：对不起 · 请原谅我 · 谢谢你 · 我爱你。你不是在解决问题，你是在叩门。门后面，一直有人在等。'},
+      {n:'那些反复出现的困局，是内在小孩在敲门',d:'那些让你一再遇见的人，那些反复上演的剧情——它们不是你的命，它们是你内在某个还没被看见的孩子，在用她能想到的唯一方式呼唤你。她不需要被解决，她需要被听见。'},
+      {n:'外在是内在的镜子，这句话是给你力量的',d:'你遇见的每一个让你受伤的人，都曾是你内在某段记忆的投影。这不是说你的错，这是说你有能力——镜子里的画面，会随着你内在悄悄地，换一张新的。'}
+    ],
+    next:'你开始愿意向内找原因，而不是继续等待外部改变',
+    video:'「什么是内归因」「零极限四句话入门」'},
+
+  {id:2,tag:'阶段二',name:'觉醒期',bg:'#f2e0d4',tc:'#7a3e28',nc:'#f2e0d4',nt:'#7a3e28',
+    witness:'我见证了你此刻的挣扎。你已经看见了那堵墙，你甚至知道它长在自己心里。现在最难的，是你手里拿着好几把锤子，却不知道先敲哪里。',
+    desc:'你已经开始向内看了，这需要极大的勇气。你知道自己有情绪议题，也尝试过各种方法。但清理了表层，深处的水又漫上来。这不是失败，这是清理正在进入更深的地方。',
+    sigs:['情绪来了能感知，但还是会被卷走','用了很多方法，效果时好时坏','知道要内归因，但做起来困难','渴望找到一个真正管用的答案'],
+    tools:[
+      {n:'停止广撒网，找到你最底层的那一个恐惧',d:'你用了那么多方法，却还是反复——不是方法不对，是你还没找到那个根。所有的情绪，最终只来自三个根：渴望被爱、想要控制、需要安全感。哪一个让你心里一紧？那个，才是你真正要陪伴的地方。'},
+      {n:'「放下」不是遗忘，是松开手',d:'你曾经以为放下是一种背叛，或者一种失去。但放下，只是像松开一只握得太久、已经发酸的拳头。圣多纳的五步引导，不是让你变强，是让你允许自己放松。情绪落下了，你还在。'},
+      {n:'你不是坏掉了，你是有缺漏需要补',d:'你出生的日期里藏着这一世灵魂的结构图——你的天赋在哪里，你的课题在哪里，你身体里哪个地方在默默承载哪种情绪。当你第一次看见这张图，很多人都哭了。不是因为痛，是因为终于被看见。'},
+      {n:'清理，而不是分析',d:'你分析了那么久，故事却越来越长。因为思考，只能让你在那个故事里越陷越深。真正能让你动起来的，是感受到了，就清理：对不起 · 请原谅我 · 谢谢你 · 我爱你。冰蓝。就这样。'}
+    ],
+    next:'你能稳定地用1-2个工具处理情绪，不再被它完全带走',
+    video:'「圣多纳释放法完整教程」「九宫格入门解读」'},
+
+  {id:3,tag:'阶段三',name:'整合期',bg:'#f0e8d0',tc:'#6a4a10',nc:'#f0e8d0',nt:'#6a4a10',
+    witness:'我见证了你此刻站立的位置。你已经不再是那个被情绪推着走的人了。你开始能够在风浪里，找到自己的轴心。',
+    desc:'你有了稳定的内在工作习惯。情绪来了，你知道怎么处理；身体的信号，你开始能读懂。你感觉到一种新的整合正在发生——灵性的认知开始落入日常生活，不再只是头脑里的概念。',
+    sigs:['内在有了基本的稳定感','对各种灵性体系有了自己的理解','身体和精力在改善','关系里冲突少了，和谐多了'],
+    tools:[
+      {n:'你的身体准备好深入了',d:'你已经不再只是「听说」呼吸的力量，你亲身感受过了。逆腹式呼吸，每天练年龄加30分钟，丹田在某一天会悄悄建立。那一刻，你会知道——你有了一个属于自己的内在家园，风吹不走它。'},
+      {n:'那些体系说的，其实是同一件事',d:'吸引力法则、零极限、佛家、道家……你曾经觉得它们各说各话。但当你走到某个深处，你会突然看见它们共同指向的那一个光点。那一刻，你不再是任何体系的学生，你开始有了自己的光。'},
+      {n:'你不是在修所有人的功课，只修你自己的那一份',d:'天魂的人有天魂的路，地魂的人有地魂的根，人魂的人有人魂的课题。当你知道自己的灵魂编号，那些曾经让你困惑的「为什么我就是做不到」，会开始有了答案。那不是你的缺陷，那是你的定向修炼图。'},
+      {n:'丰盛在等你，但它需要一个干净的容器',d:'你发现显化开始了，但有时站不稳——不是你不够努力，是容器还有漏。德配位，不是道德说教，是你内在的光与外在承载之间，需要找到平衡。在无我的状态下给予，那个漏，会一点一点地补上。'}
+    ],
+    next:'丹田建立，情绪体稳定，你开始感受到清晰的灵魂使命感',
+    video:'「逆腹式呼吸起丹教程」「七大体系融通讲解」'},
+
+  {id:4,tag:'阶段四',name:'使命期',bg:'#e4dff2',tc:'#3e2e6a',nc:'#e4dff2',nt:'#3e2e6a',
+    witness:'我见证了你此刻的光。你不再只是在修自己，你开始成为别人路上的一盏灯。这不是荣耀，这是责任，也是你这一世灵魂最深的渴望。',
+    desc:'你的灵魂课题已经大致清晰。你开始能读到他人能量场的信号，开始有人来向你寻求指引。能量不再只流向自己，你感受到一种比个人成长更大的使命在呼唤你。',
+    sigs:['松果体开始有感应','情绪几乎不再把你困住','有人开始向你寻求指引','使命感清晰，想服务更多人'],
+    tools:[
+      {n:'爱是流过你的，不是从你身上抽取的',d:'你开始服务他人，却发现自己有时候会感到耗竭。这不是使命错了，这是心轮还没完全打开。爱的呼吸，持住时间一次次加长——当心轮开了，你会发现，爱不再是你在付出，它只是在流经你。'},
+      {n:'那1033个封印，每一个解开，你都会更清晰一点',d:'紫光冥想不是仪式，是你在为更高的感知清理通道。每晚睡前，年龄加15分钟。不需要理解每个封印是什么，只需要安静地在那个光里，允许它发生。有些改变，你甚至不会察觉——直到某天回头，才发现世界已经不一样了。'},
+      {n:'你走过的路，正是你要带领别人走的路',d:'你曾经的每一个困惑、每一段清理、每一次走出黑暗——那些不是你个人的故事，那是你将要带给别人的地图。你不需要变得完美再去引领，你现在就已经是那个路标。'},
+      {n:'你帮助他人的同时，你自己也在被清理',d:'当一个灵魂因为你的陪伴，从沉睡中醒来——那一刻，你们都在被神性洗涤。服务不是你在消耗自己，服务是你让神性通过你，同时照亮两个人。带着平静去服务，那个平静，会越来越深。'}
+    ],
+    next:'禅定境界持续深化，松果体与心轮稳定开启，引领体系成形',
+    video:'「爱的呼吸完整教程」「引领者如何建立自己的体系」'},
+
+  {id:5,tag:'阶段五',name:'归一期',bg:'#d4ece4',tc:'#1a4e3a',nc:'#d4ece4',nt:'#1a4e3a',
+    witness:'此刻我不再以导师的身份对你说话。我只是另一个正在回家的灵魂，在路上遇见了你，向你行一个注目礼。',
+    desc:'你已不再需要刻意清理，清理已经成了你呼吸的底色。意识安住，情绪不再带走你。个人与整体之间的边界，越来越模糊。服务在自然流动中发生，不再是你在「做」，而是道在「通」。',
+    sigs:['息住或六脉住体验','内在无分别，平静如水','丰盛自然涌入，不再需要抓取','存在本身就是一个场域'],
+    tools:[
+      {n:'你不需要修出什么，你需要停止堵住它',d:'六脉住、胎息、灭寂定——这些不是你努力修炼出来的成就，它们是漏补尽了之后，生命自然流出的样子。你要做的，不是向前冲，而是继续清理、继续臣服，让那个一直在的东西，慢慢显露。'},
+      {n:'清理已经是你的呼吸，不再是你的功课',d:'你还记得当年第一次说「对不起，请原谅我，谢谢你，我爱你」时的感觉吗？现在，那四句话已经不再是你在做的事，它是你在是的状态。任何浮现的，即刻清理。然后，放手。冰蓝。'},
+      {n:'精满、气满、神满——三满之后，道自然来',d:'你不需要去寻找金丹大道，它会在你准备好的时候，自然铺展在你脚下。炼精化气，炼气化神，炼神还虚——这不是修炼的努力，这是一条河流终于找到了它的出海口。'},
+      {n:'你不是灯，你已经是光本身',d:'此刻，你不再需要任何人告诉你下一步。你的存在，已经是一个场域。周围的人，会被你内在的平静悄悄唤醒——不是因为你说了什么，而是因为你成为了什么。无需传道，道自然流传。'}
+    ],
+    next:'灭即定，这一世的使命，在流动中完成',
+    video:'「金丹大道与归一」「无为而治的引领者之道」'}
+];
+
+let ans=new Array(QS.length).fill(null), cur=0;
+
+function show(id){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  window.scrollTo(0,0);
+}
+
+function startQuiz(){ show('s-quiz'); renderQ(); }
+
+function renderQ(){
+  document.getElementById('qt-num').textContent=(cur+1)+' / '+QS.length;
+  document.getElementById('pbar').style.width=((cur+1)/QS.length*100)+'%';
+  document.getElementById('q-text').textContent=QS[cur].q;
+
+  const dots=document.getElementById('q-dots');
+  dots.innerHTML=QS.map((_,i)=>'<div class="qdot'+(i<cur?' done':i===cur?' now':'')+'"></div>').join('');
+
+  const optsEl=document.getElementById('q-opts');
+  optsEl.innerHTML='';
+  QS[cur].opts.forEach((o,i)=>{
+    const btn=document.createElement('button');
+    btn.className='opt'+(ans[cur]===i?' sel':'');
+    btn.innerHTML='<div class="opt-radio"><div class="opt-radio-inner"></div></div><span class="opt-text">'+o.t+'</span>';
+    btn.onclick=()=>choose(i);
+    optsEl.appendChild(btn);
+  });
+
+  document.getElementById('btn-back').disabled=cur===0;
+  document.getElementById('btn-next').disabled=ans[cur]===null;
+  document.getElementById('btn-next').textContent=cur===QS.length-1?'查看结果':'下一题';
+}
+
+function choose(i){
+  ans[cur]=i;
+  document.querySelectorAll('.opt').forEach((b,j)=>{
+    b.className='opt'+(j===i?' sel':'');
+  });
+  document.getElementById('btn-next').disabled=false;
+}
+
+function prevQ(){ if(cur>0){cur--;renderQ();} }
+function nextQ(){
+  if(ans[cur]===null)return;
+  if(cur<QS.length-1){cur++;renderQ();}
+  else buildResult();
+}
+
+function buildResult(){
+  const sc=[0,0,0,0,0];
+  ans.forEach((a,qi)=>{ if(a!==null) sc[QS[qi].opts[a].s-1]++; });
+  const idx=sc.indexOf(Math.max(...sc));
+  const st=ST[idx];
+
+  const sigHtml=st.sigs.map(s=>'<span class="sig-chip">'+s+'</span>').join('');
+  const toolHtml=st.tools.map((t,i)=>
+    '<div class="pc">'+
+    '<div class="pc-num" style="background:'+st.nc+';color:'+st.nt+'">'+(i+1)+'</div>'+
+    '<div class="pc-body"><div class="pc-name">'+t.n+'</div><div class="pc-detail">'+t.d+'</div></div>'+
+    '</div>'
+  ).join('');
+  const ovHtml=ST.map((s,i)=>
+    '<div class="ov-row'+(i===idx?' active':'')+'">'+
+    '<div class="ov-tag" style="background:'+s.bg+';color:'+s.tc+'">'+s.tag+'</div>'+
+    '<div class="ov-name">'+s.name+'</div>'+
+    '<div class="ov-desc">'+s.sigs.slice(0,2).join(' · ')+'</div>'+
+    '</div>'
+  ).join('');
+
+  document.getElementById('s-result').innerHTML=
+    '<div class="result-hero">'+
+    '<div class="rh-stage-badge" style="background:'+st.bg+';color:'+st.tc+'">'+st.tag+' · '+st.name+'</div>'+
+    '<h2 class="rh-title">你正处于<em>'+st.name+'</em></h2>'+
+    '<div class="rh-witness">'+st.witness+'</div>'+
+    '<p class="rh-desc">'+st.desc+'</p>'+
+    '</div>'+
+
+    '<div class="result-body">'+
+
+    '<div class="res-section">'+
+    '<div class="res-sec-label">▸ 此刻你身上的信号</div>'+
+    '<div class="signals">'+sigHtml+'</div>'+
+    '</div>'+
+
+    '<div class="res-section">'+
+    '<div class="res-sec-label">▸ 为你而备的精进路径</div>'+
+    '<div class="path-cards">'+toolHtml+'</div>'+
+    '</div>'+
+
+    '<div class="res-section">'+
+    '<div class="next-banner">'+
+    '<div class="nb-icon">'+
+    '<svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M8 2l1.4 4.2H14l-3.7 2.7 1.4 4.3L8 10.5l-3.7 2.7 1.4-4.3L2 6.2h4.6L8 2z" fill="#c4954a"/></svg>'+
+    '</div>'+
+    '<div><div class="nb-label">你将在这里看见下一阶段的门</div><div class="nb-text">'+st.next+'</div></div>'+
+    '</div>'+
+    '</div>'+
+
+    '<div class="video-cta">'+
+    '<div class="vc-eyebrow">冰蓝 · 为你准备的视频</div>'+
+    '<div class="vc-title">「'+st.name+'」专属免费讲解</div>'+
+    '<div class="vc-sub">'+st.video+'</div>'+
+    '<button class="vc-btn" onclick="goVideo(\''+st.name+'\')">进入免费视频 →</button>'+
+    '</div>'+
+
+    '<div class="retry-wrap">'+
+    '<button class="btn-retry" onclick="resetAll()">重新测试</button>'+
+    '</div>'+
+
+    '</div>'+
+
+    '<div class="overview-wrap">'+
+    '<div class="ov-title">· 五个阶段全貌 ·</div>'+
+    '<div class="ov-list">'+ovHtml+'</div>'+
+    '</div>';
+
+  show('s-result');
+}
+
+function goVideo(name){
+  // ↓ 替换为你对应阶段的真实视频链接
+  const links={
+    '沉睡期':'https://your-link.com/stage1',
+    '觉醒期':'https://your-link.com/stage2',
+    '整合期':'https://your-link.com/stage3',
+    '使命期':'https://your-link.com/stage4',
+    '归一期':'https://your-link.com/stage5'
+  };
+  const url=links[name]||'https://your-link.com';
+  window.location.href=url;
+}
+
+function resetAll(){
+  ans=new Array(QS.length).fill(null);
+  cur=0;
+  show('s-intro');
+}
+</script>
+</body>
+</html>
